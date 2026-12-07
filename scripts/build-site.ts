@@ -29,7 +29,7 @@ const copy = {
       "Mã màu chính xác cho nhận diện VINASIG. Chọn một ô màu để sao chép mã Hex, hoặc tải bảng màu để dùng trong dự án của bạn.",
     home: "Trang chủ VINASIG",
     skip: "Đến nội dung",
-    language: "Read in English",
+    language: "Đọc bằng tiếng Anh (EN)",
     dark: "Chuyển sang giao diện tối",
     nav: "Các phần của bảng màu",
     identity: "Màu nhận diện",
@@ -92,7 +92,7 @@ const copy = {
       "Exact colors for the VINASIG identity. Select a swatch to copy its Hex value, or download the palette for your project.",
     home: "VINASIG home",
     skip: "Skip to content",
-    language: "Đọc bằng tiếng Việt",
+    language: "Read in Vietnamese (VI)",
     dark: "Switch to dark theme",
     nav: "Palette sections",
     identity: "Identity colors",
@@ -218,7 +218,7 @@ function shell(
 
 function swatch(hex: string, label: string, language: Language): string {
   const c = copy[language];
-  return `<button type="button" class="swatch swatch-${hex.slice(1).toLowerCase()}" data-copy-hex="${hex}" disabled aria-label="${c.copy} ${hex}"><span>${label}</span><code>${hex}</code><small>${c.rgb} <code>${rgb(hex).join(" ")}</code></small></button>`;
+  return `<button type="button" class="swatch swatch-${hex.slice(1).toLowerCase()}" data-copy-hex="${hex}" disabled aria-label="${c.copy} ${label} ${hex} ${c.rgb} ${rgb(hex).join(" ")}"><span>${label}</span><code>${hex}</code><small>${c.rgb} <code>${rgb(hex).join(" ")}</code></small></button>`;
 }
 
 function colorCard(
