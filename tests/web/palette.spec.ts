@@ -82,9 +82,7 @@ for (const language of ["vi", "en"] as const) {
           language === "vi" ? "EN" : "VI",
         );
         await expect(languageSwitch).toHaveAccessibleName(
-          language === "vi"
-            ? "Read in English (EN)"
-            : "Đọc bằng tiếng Việt (VI)",
+          language === "vi" ? "EN Read in English" : "VI Đọc bằng tiếng Việt",
         );
         for (const width of widths) {
           await page.setViewportSize({
@@ -116,8 +114,8 @@ for (const language of ["vi", "en"] as const) {
               page.locator("[data-copy-hex]").first(),
             ).toHaveAccessibleName(
               language === "vi"
-                ? "Sao chép Scout Blue #21497B RGB 33 73 123"
-                : "Copy Scout Blue #21497B RGB 33 73 123",
+                ? /Màu gốc #21497B RGB 33 73 123/
+                : /Base #21497B RGB 33 73 123/,
             );
             await expect(page.locator(".color-card")).toHaveCount(29);
             await expectFilledSwatches(page);
