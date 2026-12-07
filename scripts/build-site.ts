@@ -218,7 +218,7 @@ function shell(
 
 function swatch(hex: string, label: string, language: Language): string {
   const c = copy[language];
-  return `<button type="button" class="swatch swatch-${hex.slice(1).toLowerCase()}" data-copy-hex="${hex}" disabled aria-label="${c.copy} ${label} ${hex} ${c.rgb} ${rgb(hex).join(" ")}"><span>${label}</span><code>${hex}</code><small>${c.rgb} <code>${rgb(hex).join(" ")}</code></small></button>`;
+  return `<button type="button" class="swatch swatch-${hex.slice(1).toLowerCase()}" data-copy-hex="${hex}" disabled aria-label="${label} ${hex} ${c.rgb} ${rgb(hex).join(" ")} ${c.copy}"><span>${label}</span><code>${hex}</code><small>${c.rgb} <code>${rgb(hex).join(" ")}</code></small></button>`;
 }
 
 function colorCard(
