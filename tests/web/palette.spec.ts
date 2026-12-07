@@ -83,8 +83,8 @@ for (const language of ["vi", "en"] as const) {
         );
         await expect(languageSwitch).toHaveAccessibleName(
           language === "vi"
-            ? "Đọc bằng tiếng Anh (EN)"
-            : "Read in Vietnamese (VI)",
+            ? "Read in English (EN)"
+            : "Đọc bằng tiếng Việt (VI)",
         );
         for (const width of widths) {
           await page.setViewportSize({
