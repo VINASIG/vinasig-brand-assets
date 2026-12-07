@@ -77,8 +77,12 @@ for (const language of ["vi", "en"] as const) {
         });
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
         await expect(page.locator("[data-theme-toggle]")).toBeEnabled();
-        await expect(page.locator(".language-switch")).toHaveText(
+        const languageSwitch = page.locator(".language-switch");
+        await expect(languageSwitch).toHaveText(
           language === "vi" ? "EN" : "VI",
+        );
+        await expect(languageSwitch).toHaveAccessibleName(
+          language === "vi" ? "EN Read in English" : "VI Đọc bằng tiếng Việt",
         );
         for (const width of widths) {
           await page.setViewportSize({
@@ -106,6 +110,13 @@ for (const language of ["vi", "en"] as const) {
           expect(await page.evaluate(inspectControlSurfaces)).toEqual([]);
           if (!licenses) {
             await expect(page.locator("[data-copy-hex]")).toHaveCount(46);
+            await expect(
+              page.locator("[data-copy-hex]").first(),
+            ).toHaveAccessibleName(
+              language === "vi"
+                ? /Màu gốc #21497B RGB 33 73 123/
+                : /Base #21497B RGB 33 73 123/,
+            );
             await expect(page.locator(".color-card")).toHaveCount(29);
             await expectFilledSwatches(page);
           }

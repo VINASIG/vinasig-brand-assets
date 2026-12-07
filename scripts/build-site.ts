@@ -209,7 +209,7 @@ function shell(
     <header data-site-header><a href="https://vinasig.io.vn/" data-brand-logo aria-label="${c.home}">
     <picture><source media="(prefers-color-scheme: dark)" srcset="${siteBase}assets/reversed.svg"><img src="${siteBase}assets/primary-color.svg" width="540" height="140" alt="VINASIG"></picture></a>
     <div class="site-preferences"><button class="theme-switch" type="button" data-theme-toggle disabled aria-label="${c.dark}" aria-pressed="false">${icon("moon")}${icon("sun")}</button>
-    <a class="language-switch" data-copy-notation="ISO 639-1 language code" href="${route(alternate, licenses)}" hreflang="${alternate}" lang="${alternate}" aria-label="${c.language}">${alternate === "en" ? "EN" : "VI"}</a></div></header>
+    <a class="language-switch" data-copy-notation="ISO 639-1 language code" href="${route(alternate, licenses)}" hreflang="${alternate}" lang="${alternate}" aria-label="${alternate.toUpperCase()} ${c.language}">${alternate === "en" ? "EN" : "VI"}</a></div></header>
     <main id="content" tabindex="-1">${content}</main>
     <footer class="site-footer" data-site-footer><a class="footer-home" href="https://vinasig.io.vn/" aria-label="${c.home}">VINASIG</a>
     <nav class="footer-links" aria-label="${c.footer}"><a href="${repository}/tree/${revision}" data-source-link>${c.source}</a><a href="${repository}/issues">${c.issues}</a><a href="${route(language, true)}">${c.licenses}</a></nav></footer>
@@ -218,7 +218,7 @@ function shell(
 
 function swatch(hex: string, label: string, language: Language): string {
   const c = copy[language];
-  return `<button type="button" class="swatch swatch-${hex.slice(1).toLowerCase()}" data-copy-hex="${hex}" disabled aria-label="${c.copy} ${hex}"><span>${label}</span><code>${hex}</code><small>${c.rgb} <code>${rgb(hex).join(" ")}</code></small></button>`;
+  return `<button type="button" class="swatch swatch-${hex.slice(1).toLowerCase()}" data-copy-hex="${hex}" disabled aria-label="${label} ${hex} ${c.rgb} ${rgb(hex).join(" ")} ${c.copy}"><span>${label}</span> <code>${hex}</code> <small>${c.rgb} <code>${rgb(hex).join(" ")}</code></small></button>`;
 }
 
 function colorCard(

@@ -47,15 +47,15 @@ The [asset rights notice](ASSET_RIGHTS.md) and [VINASIG Brand Usage Policy](BRAN
 
 ## Verify the archive
 
-Use Node 24.21.0 and npm 12.2.0, pinned in `.node-version` and `package.json`. Development dependencies only support repository checks; asset consumers do not need Node or npm.
+Use Node 24.23.0 and npm 12.2.3, pinned in `.node-version` and `package.json`. Development dependencies only support repository checks; asset consumers do not need Node or npm.
 
 ```sh
-npx --yes npm@12.2.0 ci --ignore-scripts
-npm run check
-npm test
+npx --yes npm@12.2.3 ci --ignore-scripts
+npx --yes npm@12.2.3 run check
+npx --yes npm@12.2.3 test
 ```
 
-After npm 12.2.0 is available, `npm ci --ignore-scripts` is the equivalent installation command. The [toolchain record](docs/toolchain.md) explains the verified versions and TypeScript compatibility constraint.
+If npm 12.2.3 is the active executable, `npm ci --ignore-scripts` is the equivalent installation command. The [toolchain record](docs/toolchain.md) explains the verified versions and TypeScript compatibility constraint.
 
 The asset gate verifies every current asset, the complete original asset set, actual PNG/SVG/font metadata, the unchanged historical evidence and both corrected copies. Reports are written to ignored `output/checks/`. The PowerShell entrypoint also runs this gate:
 
